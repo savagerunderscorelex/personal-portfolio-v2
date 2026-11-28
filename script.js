@@ -197,7 +197,7 @@ function expandScreen(element){
     // This function will not work if the class attributes are not labeled !important
     // Since window styling is based on id which has more precedence
     isExpanded = !isExpanded;
-    var parent = button.parentElement.parentElement;
+    var parent = element;
     if (isExpanded){  
       parent.classList.add("expanded");
       button.firstElementChild.src = "./window-stack.svg";

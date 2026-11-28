@@ -25,17 +25,19 @@ NOTE: Finalize whether this site will truly be a personal portfolio or a persona
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>estherOS</title>
         <link rel="stylesheet" href="./styles.css">
+        <link rel="shortcut icon" href="/favicons/favicon.ico" type="image/x-icon">
     </head>
     <body>
         <div id="desktop-layout">
             <!--Welcome Window Structure-->
+            <img src="backgrounds/background.jpg" alt="" id="background-image">
             <div id="welcome" class="windows" draggable="true">
                 <div class="headers" id="welcomeheader">
                     <p class="window-names">Welcome</p>
                     <!-- Header Buttons -->
                     <div class="header-icon-containers">
                         <button class="minimize-button header-buttons" id="welcomeminimize-close">-</button>
-                        <button class="full-split-buttons header-buttons" id="welcomefull-split"><img src="./window-fullscreen.svg" style="width: 10px; height: 10px;"/></button>
+                        <button class="full-split-buttons header-buttons" id="welcomefull-split"><img class="max-min-svgs" src="./window-fullscreen.svg" style="width: 10px; height: 10px;"/></button>
                         <button class="close-button header-buttons" id="welcome-close">x</button> 
                     </div>
                 </div>
@@ -53,7 +55,7 @@ NOTE: Finalize whether this site will truly be a personal portfolio or a persona
                     <!--Header Buttons--> 
                     <div class="header-icon-containers">
                         <button class="minimize-button header-buttons" id="projectsminimize-close">-</button>
-                        <button class="full-split-buttons header-buttons" id="projectsfull-split"><img src="./window-fullscreen.svg" style="width: 10px; height: 10px;"/></button>
+                        <button class="full-split-buttons header-buttons" id="projectsfull-split"><img class="max-min-svgs" src="./window-fullscreen.svg" style="width: 10px; height: 10px;"/></button>
                         <button class="close-button header-buttons" id="projects-close">x</button>
                     </div>
                     
@@ -244,7 +246,7 @@ NOTE: Finalize whether this site will truly be a personal portfolio or a persona
                     <p class="window-names">Interests & Hobbies</p>
                     <div class="header-icon-containers">
                         <button class="minimize-button header-buttons" id="interestsminimize-close">-</button>
-                        <button class="full-split-buttons header-buttons" id="interestsfull-split"><img src="./window-fullscreen.svg" style="width: 10px; height: 10px;"/></button>
+                        <button class="full-split-buttons header-buttons" id="interestsfull-split"><img class="max-min-svgs" src="./window-fullscreen.svg" style="width: 10px; height: 10px;"/></button>
                         <button class="close-button header-buttons" id="interests-close">x</button>
                     </div>
                 </div>
@@ -265,13 +267,21 @@ NOTE: Finalize whether this site will truly be a personal portfolio or a persona
                     <!-- Header Buttons -->
                     <div class="header-icon-containers">
                         <button class="minimize-button header-buttons" id="socialsminimize-close">-</button>
-                        <button class="full-split-buttons header-buttons" id="socialsfull-split"><img src="./window-fullscreen.svg" style="width: 10px; height: 10px;"/></button>
+                        <button class="full-split-buttons header-buttons" id="socialsfull-split"><img class="max-min-svgs" src="./window-fullscreen.svg" style="width: 10px; height: 10px;"/></button>
                         <button class="close-button header-buttons" id="socials-close">x</button>
                     </div>
                 </div>
-                <p id="socials-title">Welcome to estherOS!</p>
-                <p id="socials-paragraph">Hi, my name is Esther and I'm a junior from the Midwest who loves to tinker with technology!<br>
-                </p>
+                <div id="socials-content-container" class="window-content-containers">
+                    <span class="socials-links">
+                        <img src="socials-icons/github.svg" class="socials-icons">
+                        <p class="socials-direct-links"><a href="https://github.com/savagerunderscorelex" target="_blank">savagerunderscorelex</a></p>
+                    </span>
+                    <span class="socials-links">
+                        <img src="socials-icons/linkedin.svg" class="socials-icons">
+                        <p class="socials-direct-links"><a href="https://www.linkedin.com/in/esther-igbekoyi/" target="_blank">/esther-igbekoyi</a></p>
+                    </span>
+                </div>
+                
             </div>
 
             <!--Settings Window Structure, initially closed-->
@@ -280,7 +290,7 @@ NOTE: Finalize whether this site will truly be a personal portfolio or a persona
                     <p class="window-names">Settings</p>
                     <div class="header-icon-containers">
                         <button class="minimize-button header-buttons" id="settingsminimize-close">-</button>
-                        <button class="full-split-buttons header-buttons" id="settingsfull-split"><img src="./window-fullscreen.svg" style="width: 10px; height: 10px;"/></button>
+                        <button class="full-split-buttons header-buttons" id="settingsfull-split"><img src="./window-fullscreen.svg" style="width: 10px; height: 10px;" class="max-min-svgs"/></button>
                         <button class="close-button header-buttons" id="settings-close">x</button>
                     </div>  
                 </div>
@@ -291,11 +301,11 @@ NOTE: Finalize whether this site will truly be a personal portfolio or a persona
 
             <!--Icons Container (sidebar)-->
             <div id="icon-container">
-                <div id="welcome-icon" class="app-icons"> <p class="mobile-text">Welcome</p> <img src="app-icons/welcome-icon.png"  class="desktop-icon-images"></div>
-                <div id="projects-icon" class="app-icons"> <p class="mobile-text">Projects</p><img src="app-icons/projects-icon.png"  class="desktop-icon-images"></div>
-                <div id="interests-icon" class="app-icons"><p class="mobile-text">Interests</p> <img src="app-icons/interests-icon.png"  class="desktop-icon-images"></div>
-                <div id="socials-icon" class="app-icons"><p class="mobile-text">Socials</p><img src="app-icons/socials-icon.png"  class="desktop-icon-images"></div>
-                <div id="settings-icon" class="app-icons"><p class="mobile-text">Settings</p><img src="app-icons/settings-icon.png"  class="desktop-icon-images"></div>
+                <div id="welcome-icon" class="app-icons"> <p class="mobile-text">Welcome</p> <img src="app-icons/welcome-icon.png"  class="desktop-icon-images"> <p class="app-names">Welcome</p></div>
+                <div id="projects-icon" class="app-icons"> <p class="mobile-text">Projects</p><img src="app-icons/projects-icon.png"  class="desktop-icon-images"><p class="app-names">Projects</p></div>
+                <div id="interests-icon" class="app-icons"><p class="mobile-text">Interests</p> <img src="app-icons/interests-icon.png"  class="desktop-icon-images"><p class="app-names">Interests</p></div>
+                <div id="socials-icon" class="app-icons"><p class="mobile-text">Socials</p><img src="app-icons/socials-icon.png"  class="desktop-icon-images"><p class="app-names">Socials</p></div>
+                <div id="settings-icon" class="app-icons"><p class="mobile-text">Settings</p><img src="app-icons/settings-icon.png"  class="desktop-icon-images"><p class="app-names">Settings</p></div>
             </div>
             
             
