@@ -2,30 +2,37 @@
   margin: 0;
   padding: 0;
 }
+
 /* Root Variables for different themes.*/
 :root{
+  /* General Color Variables */
   --general-accent-color: #f5d3dd;
-  --header-color: #da1c5c; 
-  --window-background-color: #f5d3dd;
-  --button-color: #c25b78;
-  --header-font-family: "Poppin";
   --body-font-family: "Chillin on a Sunday";
   --desktop-background-color: #f1a7bd;
-  --project-card-color: rgb(255, 194, 211);
+  --scrollbar-color: #831539;
+  --text-color: #da1c5c;
+  /* Window Color Variables */
+  --header-color: #da1c5c;  
+  --header-font-family: "Poppin";
   --window-border-color: #a81848;
+  --window-background-color: #f5d3dd;
   --header-button-background-color: #ffffff;
   --header-button-border-color: #000000;
   --header-button-icon-color: pink;
+  /* Project Window Themes */
+  --button-color: #c25b78;
+  --project-card-color: rgb(255, 194, 211);
   --project-tab-color: #f1a7bd;
   --currently-selected-text-color: #da1c5c;
+  --project-card-border: #a81848;
+  --shadow-color: #a81848;
+  /* Taskbar Color Variables */
   --taskbar-color: #831539;
   --taskbar-border: #500e24;
   --taskbar-hover-background: rgba(255, 255, 255, 0.15);
-  --scrollbar-color: #831539;
-  --text-color: #da1c5c;
 }
-/* General / Body / HTML */
 
+/* General / Body / HTML */
 .centered{
   text-align: center;
   color: blue;
@@ -63,18 +70,19 @@ p, footer, a, button, div {
 
 /* Icons */
 #icon-container{
-  width: 20%;
-  height: 90vh;
-  display: flex;
-  flex-direction: column;
+  width: 100%;
+  height: 94vh;
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  grid-template-rows: repeat(20, 1fr);
   margin-top: 1%;
 }
 
 .app-icons{
   background-color: transparent;
   display: block;
-  height: 15%;
-  width: 45%;
+  height: 90%;
+  width: 90%;
   margin-bottom: 5%;
   margin-left: 1.5vw;
 }
@@ -90,16 +98,27 @@ p, footer, a, button, div {
 /* Windows (General) */
 .headers{
   display: flex;
-  flex-direction: row-reverse;
+  flex-direction: row;
   cursor: move;
   width: 100%;
   background-image: linear-gradient(var(--window-border-color), var(--header-color));
   height: 35px;
   align-items: center;
-  justify-content: right;
+  justify-content: space-between;
   touch-action: none;
 }
 
+.window-names {
+  margin-left: 1%;
+  color: white;
+}
+
+.header-icon-containers {
+  width: 50%;
+  display: flex;
+  flex-direction: row;
+  justify-content: right;
+}
 .windows {
   border: 3px solid var(--window-border-color);
   border-radius: 3px;
@@ -139,8 +158,9 @@ p, footer, a, button, div {
   max-width: 50vw;
   max-height: 50vh;
   min-width: 30vw;
-  min-height: fit-content;  
-
+  min-height: fit-content;
+  top: 30%;
+  left: 30%;
 }
 
 #welcome-title {
@@ -164,16 +184,6 @@ p, footer, a, button, div {
 
 #projects-content-container {
   overflow-y: scroll;
-}
-
-#projects-title {
-  font-family: var(--header-font-family);
-  margin-left: 2vw;
-  margin-top: 2vh;
-  font-size: 2em;
-  display: flex;
-  justify-content: center;
-  width: 95%;
 }
 
 .projects-container{
@@ -205,9 +215,9 @@ p, footer, a, button, div {
 .section-titles {
   width: 100%;
   font-size: 1.5em;
-  text-align: center;
+  text-align: left;
   height: fit-content;
-  margin: 5% 0 5% 0;
+  margin: 2% 0 2% 0;
 }
 
 .software-sections, .hardware-sections, .games-sections {
@@ -227,7 +237,7 @@ p, footer, a, button, div {
 .project-cards {
   width: 300px;
   height: 80%;
-  border: 3px solid black;
+  border: 3px solid var(--project-card-border);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -236,6 +246,7 @@ p, footer, a, button, div {
   border-radius: 5%;
   background-color: var(--project-card-color);
   transition: transform 0.5s ease;
+  box-shadow: var(--shadow-color) 10px 10px ;
 }
 
 .project-images {
@@ -250,16 +261,17 @@ p, footer, a, button, div {
 .project-card-titles {
   margin-bottom: 0.5vh;
   margin-top: 0.25vh;
+  font-size: 1.7rem;
 }
 
 .project-descriptions{
   width: inherit;
-  margin: 0.5vh 0 0.5vh 0;
+  padding: 1vh 0 1vh 0;
 }
 
 .github-links, .demo-links {
   background-color: var(--button-color);
-  width: 90%;
+  width: 100%;
   text-align: center;
   margin-bottom: 3px;
   border: 3px solid black;
@@ -268,6 +280,7 @@ p, footer, a, button, div {
   height: fit-content;
   padding: 2px;
   transition: transform 0.5s ease;
+  
 }
 
 .github-links:hover, .demo-links:hover {
@@ -318,7 +331,7 @@ p, footer, a, button, div {
 
 /* Taskbar Styling */
 #taskbar {
-  width: 100%;
+  width: 100vw;
   height: 6vh;
   background-color: var(--taskbar-color);
   position: fixed;
@@ -395,7 +408,7 @@ p, footer, a, button, div {
 }
 
 /* Media Query for Mobile Screens */
-@media only screen and (max-width: 600px){
+@media only screen and (max-width: 700px){
   .app-icons{
     background-color: var(--button-color);
     text-align: center;

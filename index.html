@@ -31,9 +31,13 @@ NOTE: Finalize whether this site will truly be a personal portfolio or a persona
             <!--Welcome Window Structure-->
             <div id="welcome" class="windows" draggable="true">
                 <div class="headers" id="welcomeheader">
-                    <button class="close-button header-buttons" id="welcome-close">x</button>
-                    <button class="full-split-buttons header-buttons" id="welcomefull-split"><img src="./window-fullscreen.svg" style="width: 10px; height: 10px;"/></button>
-                    <button class="minimize-button header-buttons" id="welcomeminimize-close">-</button>
+                    <p class="window-names">Welcome</p>
+                    <!-- Header Buttons -->
+                    <div class="header-icon-containers">
+                        <button class="minimize-button header-buttons" id="welcomeminimize-close">-</button>
+                        <button class="full-split-buttons header-buttons" id="welcomefull-split"><img src="./window-fullscreen.svg" style="width: 10px; height: 10px;"/></button>
+                        <button class="close-button header-buttons" id="welcome-close">x</button> 
+                    </div>
                 </div>
                 <p id="welcome-title">Welcome to estherOS!</p>
                 <p id="welcome-paragraph">Hi, my name is Esther and I'm a junior from the Midwest who loves to tinker with technology!<br>
@@ -45,14 +49,16 @@ NOTE: Finalize whether this site will truly be a personal portfolio or a persona
             <!--Projects Window Structure, initially closed-->
             <div id="projects" class="windows originally-closed">
                 <div class="headers" id="projectsheader">
+                    <p class="window-names">Projects</p>
                     <!--Header Buttons--> 
-                    <button class="close-button header-buttons" id="projects-close">x</button>
-                    <button class="full-split-buttons header-buttons" id="projectsfull-split"><img src="./window-fullscreen.svg" style="width: 10px; height: 10px;"/></button>
-                    <button class="minimize-button header-buttons" id="projectsminimize-close">-</button>
+                    <div class="header-icon-containers">
+                        <button class="minimize-button header-buttons" id="projectsminimize-close">-</button>
+                        <button class="full-split-buttons header-buttons" id="projectsfull-split"><img src="./window-fullscreen.svg" style="width: 10px; height: 10px;"/></button>
+                        <button class="close-button header-buttons" id="projects-close">x</button>
+                    </div>
+                    
                 </div>
                 <div id="projects-content-container" class="window-content-containers">
-                    <p id="projects-title">My Projects</p>
-
                     <div id="hardware-projects" class="projects-container">
                         <p id="hardware-title" class="section-titles">Hardware Projects</p>
                         <!--Hardware Section Project Status Tabs-->
@@ -235,12 +241,14 @@ NOTE: Finalize whether this site will truly be a personal portfolio or a persona
             <!--Interests Window Structure, initially closed-->
             <div id="interests" class="windows originally-closed">
                 <div class="headers" id="interestsheader">
-                    <button class="close-button header-buttons" id="interests-close">x</button>
-                    <button class="full-split-buttons header-buttons" id="interestsfull-split"><img src="./window-fullscreen.svg" style="width: 10px; height: 10px;"/></button>
-                    <button class="minimize-button header-buttons" id="interestsminimize-close">-</button>
+                    <p class="window-names">Interests & Hobbies</p>
+                    <div class="header-icon-containers">
+                        <button class="minimize-button header-buttons" id="interestsminimize-close">-</button>
+                        <button class="full-split-buttons header-buttons" id="interestsfull-split"><img src="./window-fullscreen.svg" style="width: 10px; height: 10px;"/></button>
+                        <button class="close-button header-buttons" id="interests-close">x</button>
+                    </div>
                 </div>
                 <div id="interests-content" class="window-content-containers">
-                    <p id="interests-title">Interests and Hobbies</p>
                     <p id="interests-paragraph">
                         Besides computer science and engineering, I have many other hobbies and interests!
                     </p>
@@ -253,9 +261,13 @@ NOTE: Finalize whether this site will truly be a personal portfolio or a persona
             <!--Socials Window Structure, initially closed-->
             <div id="socials" class="windows originally-closed">
                 <div class="headers" id="socialsheader">
-                    <button class="close-button header-buttons" id="socials-close">x</button>
-                    <button class="full-split-buttons header-buttons" id="socialsfull-split"><img src="./window-fullscreen.svg" style="width: 10px; height: 10px;"/></button>
-                    <button class="minimize-button header-buttons" id="socialsminimize-close">-</button>
+                    <p class="window-names">Socials</p>
+                    <!-- Header Buttons -->
+                    <div class="header-icon-containers">
+                        <button class="minimize-button header-buttons" id="socialsminimize-close">-</button>
+                        <button class="full-split-buttons header-buttons" id="socialsfull-split"><img src="./window-fullscreen.svg" style="width: 10px; height: 10px;"/></button>
+                        <button class="close-button header-buttons" id="socials-close">x</button>
+                    </div>
                 </div>
                 <p id="socials-title">Welcome to estherOS!</p>
                 <p id="socials-paragraph">Hi, my name is Esther and I'm a junior from the Midwest who loves to tinker with technology!<br>
@@ -265,9 +277,12 @@ NOTE: Finalize whether this site will truly be a personal portfolio or a persona
             <!--Settings Window Structure, initially closed-->
             <div id="settings" class="windows originally-closed">
                 <div class="headers" id="settingsheader">
-                    <button class="close-button header-buttons" id="settings-close">x</button>
-                    <button class="full-split-buttons header-buttons" id="settingsfull-split"><img src="./window-fullscreen.svg" style="width: 10px; height: 10px;"/></button>
-                    <button class="minimize-button header-buttons" id="settingsminimize-close">-</button>
+                    <p class="window-names">Settings</p>
+                    <div class="header-icon-containers">
+                        <button class="minimize-button header-buttons" id="settingsminimize-close">-</button>
+                        <button class="full-split-buttons header-buttons" id="settingsfull-split"><img src="./window-fullscreen.svg" style="width: 10px; height: 10px;"/></button>
+                        <button class="close-button header-buttons" id="settings-close">x</button>
+                    </div>  
                 </div>
                 <p id="settings-title">Welcome to estherOS!</p>
                 <p id="settings-paragraph">Hi, my name is Esther and I'm a junior from the Midwest who loves to tinker with technology!<br>
