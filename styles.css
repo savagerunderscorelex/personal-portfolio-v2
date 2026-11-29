@@ -21,7 +21,7 @@
   --header-button-border-color: #a81848;
   --header-button-icon-color: #a81848;
   /* Project Window Themes */
-  --button-color: #c25b78;
+  --button-color: #cf3e73;
   --project-card-color: rgb(255, 194, 211);
   --project-tab-color: #f1a7bd;
   --currently-selected-text-color: #da1c5c;
@@ -98,6 +98,7 @@ p, footer, a, button, div {
 
 .app-names {
   width: 100%;
+  color: white;
 }
 
 .desktop-icon-images {
@@ -346,8 +347,12 @@ p, footer, a, button, div {
   transition: background-color 0.2s ease;
 }
 
+.socials-true-links {
+  color: inherit;
+}
 .socials-links:hover {
   background-color: var(--button-color);
+  color: white;
 }
 .socials-icons {
   width: 5vh;
@@ -372,18 +377,21 @@ p, footer, a, button, div {
 #interests-content{
   display: flex;
   flex-direction: column;
-  justify-content: center;
   width: 100%;
-  margin: 0 5% 0 5%;
+  margin-top: 2vh;
+  align-items: center;
 }
 
-
-#interests-title {
-  font-family: var(--header-font-family);
-  width: 100%;
+#hobbies-section, #interests-section {
   display: flex;
-  text-align: center;
+  flex-direction: column;
+  width: 96%;
+  padding: 3vh;
+ 
 }
+
+
+/* Settings Window Styling */
 
 /* Taskbar Styling */
 #taskbar {
@@ -434,7 +442,7 @@ p, footer, a, button, div {
   background-color: transparent;
   border: 0 solid var(--taskbar-border);
   padding: 0;
-  margin: 0 0 0 1vw;  
+  margin: 0 0 0 0.2vw;  
   border-radius: 5px;
   transition: background-color 0.5s ease-out;
 }
@@ -444,9 +452,9 @@ p, footer, a, button, div {
 }
 
 .taskbar-icon-images {
-  width: 70%;
-  height: 70%;
-  padding-top: 10%;
+  width: 90%;
+  height: 90%;
+  padding: 5%;
   margin: 0;
  
 }
