@@ -1,4 +1,4 @@
-// To make it more readable and easier to maintain, I will create a class based on windows for each section
+// Class for Windows
 class Window{
   // Buttons + Screen
   openButton;
@@ -120,7 +120,7 @@ windows.forEach((window) => {
   dragElementMobile(window.getScreen());
 });
 
-
+// Code for Functions applied for every project section
 projectSections.forEach((section) => {
   section.getCompletedButton().addEventListener("click", () => {
     selectSelection(section.getCompletedSection(), section.getCompletedButton())

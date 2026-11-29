@@ -46,7 +46,6 @@ body {
   background-color: var(--desktop-background-color);
   display: flex;
   justify-content: center;
-  align-items: center;
 }
 
 #background-image {
@@ -109,6 +108,7 @@ p, footer, a, button, div {
 .mobile-text {
   display: none;
 }
+
 /* Windows (General) */
 .headers{
   display: flex;
@@ -175,6 +175,8 @@ p, footer, a, button, div {
 
 /* Welcome Window & Icon */
 #welcome {
+  --width: 40vw;
+  --height: 30vh;
   width: 40vw;
   height: 30vh;
   /* Min/Max Widths and Heights */
@@ -182,8 +184,8 @@ p, footer, a, button, div {
   max-height: 50vh;
   min-width: 30vw;
   min-height: fit-content;
-  top: 30%;
-  left: 30%;
+  top: calc(47vh - (var(--height) / 2));
+  left: calc(50vw -(var(--width) / 2));
 }
 
 #welcome-title {
@@ -202,7 +204,9 @@ p, footer, a, button, div {
   width: 90vw;
   height: 80vh;
   min-width: 90vw;
-  min-height: 85vh;
+  min-height: 80vh;
+  top: 7vh;
+  left: calc(50vw -(var(--width) / 2));
 }
 
 #projects-content-container {
@@ -380,14 +384,44 @@ p, footer, a, button, div {
   width: 100%;
   margin-top: 2vh;
   align-items: center;
+  overflow-y: scroll;
+  overflow-x: hidden;
 }
 
 #hobbies-section, #interests-section {
   display: flex;
   flex-direction: column;
-  width: 96%;
-  padding: 3vh;
- 
+  width: 100%;
+  border: 1px solid var(--taskbar-border);
+}
+
+#hobbies-section {
+  margin-top: 2vh;
+}
+
+.hobby-titles, .interests-titles {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.hobbies, .interests {
+  padding: 1vw;
+  transition: background-color 0.3s ease;
+}
+
+.hobbies:hover, .interests:hover {
+  background-color: var(--button-color);
+  color: white;
+}
+
+.interests-section-titles {
+  font-size: 1.6rem;
+  width: 90%;
+  text-align: center;
+  height: fit-content;
+  display: flex;
+  align-items: center;
+  margin: 1vw;
 }
 
 
@@ -474,14 +508,13 @@ p, footer, a, button, div {
 /* Media Query for Mobile Screens */
 @media only screen and (max-width: 700px){
   .app-icons{
-    background-color: var(--button-color);
     text-align: center;
     display: flex;
     justify-content: center;
     align-items: center;
     border-radius: 30px;
-    width: 40%;
-    height: 40%;
+    width: 30%;
+    height: 30%;
 
   }
 
@@ -490,12 +523,12 @@ p, footer, a, button, div {
     height: 50%;
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
     align-items: center;
-    margin-top: -50px;
   }
 
   .desktop-icon-images {
-    display: none;
+    background-color: transparent;
   }
 
   #desktop-layout{
@@ -507,15 +540,17 @@ p, footer, a, button, div {
     align-items: center;
     background-color: var(--desktop-background-color);
   }
-
-  .mobile-text {
-    display: block;
-    width: 100%;
-    font-size: 1.5em;
+  
+  .app-names {
+    -webkit-text-stroke: 0.5px var(--taskbar-border);
+    font-weight: bold;
+    font-size: 1.5rem;
+    
   }
   
   #welcome {
     width: 50%;
+     
   }
 
   #projects-content-container {
@@ -524,6 +559,12 @@ p, footer, a, button, div {
 
   #background-image {
     object-fit: cover;
+  }
+
+  #socials {
+    min-width: 55vw;
+    max-width: 65vw;
+    
   }
 }
 
