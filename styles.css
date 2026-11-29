@@ -199,14 +199,14 @@ p, footer, a, button, div {
 
 /* Projects Window Styling */
 #projects {
+  --heightP: 80vh;
   max-height: 90vh;
   max-width: 98vw;
   width: 90vw;
   height: 80vh;
   min-width: 90vw;
   min-height: 80vh;
-  top: 7vh;
-  left: calc(50vw -(var(--width) / 2));
+  top: calc(47vh - (var(--heightP) / 2));
 }
 
 #projects-content-container {
@@ -333,10 +333,12 @@ p, footer, a, button, div {
   color: var(--text-color);
 }
 #socials {
+  --heightSo: 60vh;
   max-height: 80vh;
   min-height: 60vh;
   min-width: 30vw;
   max-width: 40vw;
+  top: calc(47vh - (var(--heightSo) / 2));
 
 }
 
@@ -372,10 +374,12 @@ p, footer, a, button, div {
 
 /* Interests and Hobbies Styling */
 #interests {
+  --heightI: 85vh;
   max-width: 95vw;
   max-height: 85vh;
   min-width: 70vw;
   min-height: 70vh;
+  top: calc(47vh - (var(--heightI) / 2));
 }
 
 #interests-content{
@@ -426,6 +430,15 @@ p, footer, a, button, div {
 
 
 /* Settings Window Styling */
+
+#settings{
+  --heightS: 50vh;
+  min-width: 50vw;
+  min-height: 50vh;
+  max-width: 80vw;
+  max-height: 80vh;
+  top: calc(47vh - (var(--heightS) / 2));
+}
 
 /* Taskbar Styling */
 #taskbar {
