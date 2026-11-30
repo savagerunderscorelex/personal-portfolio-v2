@@ -64,6 +64,14 @@ class ProjectSection{
   }
 }
 
+// Currently selected theme
+var themeNumber = 1; // Default
+
+const defaultTheme = document.getElementById("default-theme");
+const midnightPinkTheme = document.getElementById("theme-1");
+
+const themes = [defaultTheme, midnightPinkTheme];
+
 // Windows
 const welcomeWindow = new Window("welcome");
 const projectsWindow = new Window("projects");
@@ -130,6 +138,12 @@ projectSections.forEach((section) => {
   });
   section.getIncompletedButton().addEventListener("click", () => {
     selectSelection(section.getIncompletedSection(), section.getIncompletedButton())
+  });
+});
+
+themes.forEach((theme) => {
+  theme.addEventListener("click", () => {
+    changeTheme(theme);
   });
 });
 
@@ -259,6 +273,25 @@ function reopenWindow(element){
     taskbarIcon.classList.remove("minimized");
     taskbarIcon.classList.add("opened-icons"); 
   }
+}
+
+// Change Theme 
+
+/* 
+
+windows.forEach((window) => {
+      window.classList.remove("midnight");
+    });
+    */
+function changeTheme(button){
+  if (button.id == "default-theme"){
+    document.getElementById("taskbar").classList.remove("midnight");
+    console.log("removed");
+  } else {
+    document.getElementById("taskbar").classList.add("midnight");
+    console.log('added');
+  }
+  
 }
 
 // Code from Stardance Jam

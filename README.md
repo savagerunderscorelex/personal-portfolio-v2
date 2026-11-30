@@ -4,6 +4,8 @@
 
 This website is an upgraded version of my first personal portfolio project. The website had an OS-like structure, including draggable windows, taskbar, and apps. Plus, it's pink themed!
 
+![Image of default screen](website-image.png)
+
 ## Website
 
 This website is linked to a custom domain: [trulyesther.tech](trulyesther.tech). Check it out!
@@ -14,11 +16,13 @@ I started this project following the WebOS code for a Stardance Jam. I wanted to
 
 Using what I learned from my Java class and my projects following my first personal portfolio, I coded this personal website with a lot of better coding practices. For example, instead of individually creating JavaScript variables for each component for each window, I used classes and loops to create a new window easier, and to apply all necessary functions for window components faster. It also allowed me to remove a window from my JavaScript code way easier (just 3 lines had to be changed instead of over 30).
 
-Although I used code to start the project, many functions I used for adding features to my site were created only by me. I coded a way to minimize and maximize windows (just like with actual computers!), change project sections in the project window, and to also change taskbar icons depending on whether a window is minimized, opened, or closed.
+Although I used other people's code to start the project, I solved many of the problems I wanted to solve with my own code. I coded a way to minimize and maximize windows (just like with actual computers!), change project sections in the project window, and to also change taskbar icons depending on whether a window is minimized, opened, or closed.
 
 Many of my struggles came from CSS formatting. For example, new content added to windows would not respond to padding or margin changes, which was caused by what I set the widths of elements. The widths I set many elements also affected how they looked like when I would try to center them. Many of my issues with this project came from tiny issues like this.
 
 I had a big issue with implementing dragging on mobile devices. Even just switching the events listeners for touch events did not work, so I had to search very hard for code that would apply to my situation. Eventually I got it!
+
+Similarly (again, with the CSS), I had an issue with changing the styles of elements based on the setting selected in the settings window. I ended up just simply changing the background of the taskbar instead.
 
 ## Assets, Code, Resources
 
@@ -42,6 +46,8 @@ blank: []()
 - fixed footer: [W3Schools](https://www.w3schools.com/howto/howto_css_fixed_footer.asp)
 - changing svg colors: [Stack Overflow](https://stackoverflow.com/questions/22252472/how-can-i-change-the-color-of-an-svg-element)
 - text strokes: [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/-webkit-text-stroke)
+- custom radio buttons: [CSS-Tricks](https://css-tricks.com/zero-trickery-custom-radios-and-checkboxes/)
+- css calc function: [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/calc)
 
 ### JavaScript
 
@@ -51,6 +57,7 @@ blank: []()
 ### HTML
 
 - svg: [W3Schools](https://www.w3schools.com/graphics/svg_intro.asp)
+- input elements: [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input)
 
 ### General / Tools
 

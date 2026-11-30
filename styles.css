@@ -440,6 +440,24 @@ p, footer, a, button, div {
   top: calc(47vh - (var(--heightS) / 2));
 }
 
+#theme-selection{
+  width: 95%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1vh;
+}
+
+.theme-labels {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+}
+
+input[type="radio"]{
+  accent-color: var(--text-color);
+}
+
 /* Taskbar Styling */
 #taskbar {
   width: 100vw;
@@ -526,8 +544,8 @@ p, footer, a, button, div {
     justify-content: center;
     align-items: center;
     border-radius: 30px;
-    width: 30%;
-    height: 30%;
+    width: 30vw;
+    height: 30vw;
 
   }
 
@@ -581,3 +599,9 @@ p, footer, a, button, div {
   }
 }
 
+/* New Theme */
+.midnight {
+  color: black !important;
+  background-color: black !important;
+  border: 1px gray solid;
+}
