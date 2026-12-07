@@ -263,7 +263,7 @@ p, footer, a, button, div {
 
 .project-cards {
   width: 300px;
-  height: 80%;
+  height: 85%;
   border: 3px solid var(--project-card-border);
   display: flex;
   flex-direction: column;
@@ -272,8 +272,7 @@ p, footer, a, button, div {
   margin: 0 2vw 0 2vw; 
   border-radius: 5%;
   background-color: var(--project-card-color);
-  transition: transform 0.5s ease;
-  box-shadow: var(--shadow-color) 10px 10px ;
+  box-shadow: 0 10px 0 var(--shadow-color) ;
 }
 
 .project-images {
@@ -282,7 +281,20 @@ p, footer, a, button, div {
 }
 
 .project-cards:hover {
-  transform: rotate(3deg);
+  animation: 1s 1 alternate wiggle;
+}
+
+@keyframes wiggle {
+  25%{
+    transform: rotate(6deg);
+  }
+
+  75%{
+    transform: rotate(-6deg);
+  }
+  100%{
+    transform: rotate(0deg);
+  }
 }
 
 .project-card-titles {
@@ -301,17 +313,17 @@ p, footer, a, button, div {
   width: 100%;
   text-align: center;
   margin-bottom: 3px;
-  border: 3px solid black;
   color: black;
   border-radius: 10px;
   height: fit-content;
   padding: 2px;
+  border: 3px solid #831539;
   transition: transform 0.5s ease;
   
 }
 
 .github-links:hover, .demo-links:hover {
-  transform: rotate(-2deg) scale(1.03)
+  transform: rotate(-2deg) scale(1.03);
 }
 
 .true-links {
