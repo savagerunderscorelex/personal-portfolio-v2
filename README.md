@@ -8,7 +8,7 @@ This website is an upgraded version of my first personal portfolio project. The 
 
 ## Website
 
-This website is linked to a custom domain: [trulyesther.tech](trulyesther.tech). Check it out!
+This website is linked to a custom domain: [trulyesther.tech](https://trulyesther.tech). Check it out!
 
 ## Journey
 
