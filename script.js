@@ -214,10 +214,10 @@ function expandScreen(element){
     var parent = element;
     if (isExpanded){  
       parent.classList.add("expanded");
-      button.firstElementChild.src = "./window-stack.svg";
+      button.firstElementChild.src = "./assets/window-stack.svg";
     } else {
       parent.classList.remove("expanded");
-      button.firstElementChild.src = "./window-fullscreen.svg";
+      button.firstElementChild.src = "./assets/window-fullscreen.svg";
     }
     
   }

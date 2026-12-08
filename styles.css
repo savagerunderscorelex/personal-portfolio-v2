@@ -65,12 +65,12 @@ p, footer, a, button, div {
 /* Font */
 @font-face {
   font-family: "Chillin on a Sunday"; 
-  src: url("./Chillin\ on\ Sunday.ttf"); 
+  src: url("./fonts/Chillin\ on\ Sunday.ttf"); 
 }
 
 @font-face {
   font-family: "Poppin";
-  src: url("./Poppin-Regular.otf");
+  src: url("./fonts/Poppin-Regular.otf");
 }
 
 /* Icons */
@@ -563,7 +563,7 @@ input[type="radio"]{
 
   #icon-container {
     width: 100%; 
-    height: 50%;
+    height: 70%;
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
