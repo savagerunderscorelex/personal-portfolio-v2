@@ -64,6 +64,28 @@ class ProjectSection{
   }
 }
 
+class Project {
+  type;
+  projectTitle;
+  projectImage;
+  description;
+  githubRepo;
+  demoLink;
+  progressionStatus;
+
+  constructor(imageLink, type, title, github, demo, status, description){
+    this.type = type;
+    this.projectImage = imageLink;
+    this.projectTitle = title;
+    this.githubRepo = github;
+    this.demoLink = demo;
+    this.progressionStatus = status;
+    this.description = description;
+  }
+
+}
+
+
 // Currently selected theme
 var themeNumber = 1; // Default
 
@@ -82,10 +104,29 @@ const settingsWindow = new Window("settings");
 // Array for All Windows
 const windows = [welcomeWindow, projectsWindow, settingsWindow, interestsWindow, socialsWindow];
 
+
+
 // Project Window Sections
 const hardwareSection = new ProjectSection("hardware");
 const softwareSection = new ProjectSection("software");
 const gamesSection = new ProjectSection("games");
+
+// Projects 
+
+// Hardware
+let project1 = new Project(
+  "https://github.com/savagerunderscorelex/blink-blink-blink/raw/main/built_pcb.jpeg",
+  "hardware",
+  "Blink-Blink-Blink",
+  "https://github.com/savagerunderscorelex/blink-blink-blink",
+  "",
+  "complete",
+  "This was the first hardware project I completed through Hack Club. It is a LED chaser with a custom PCB. I've completed both the PCB design and the soldering!"
+)
+
+const projects = [project1];
+
+createProjectCard(project1, hardwareSection);
 
 // Array for Project Sections
 const projectSections = [hardwareSection, softwareSection, gamesSection];
@@ -275,14 +316,6 @@ function reopenWindow(element){
   }
 }
 
-// Change Theme 
-
-/* 
-
-windows.forEach((window) => {
-      window.classList.remove("midnight");
-    });
-    */
 function changeTheme(button){
   if (button.id == "default-theme"){
     document.getElementById("taskbar").classList.remove("midnight");
@@ -294,7 +327,54 @@ function changeTheme(button){
   
 }
 
-// Code from Stardance Jam
+function createProjectCard(project, section){
+  var div = document.createElement("div");
+  var title = document.createElement("p");
+  var image = document.createElement("img");
+  var description = document.createElement("p");
+  var gitContainer = document.createElement("p");
+  var gitLink = document.createElement("a");
+
+  title.innerHTML = project.projectTitle;
+  image.src = project.projectImage;
+  description.innerHTML = project.description;
+  gitLink.href = project.githubRepo;
+  gitContainer.innerHTML = "Project Repo: ";
+  
+  constructCardStructure(div, title, image, description, gitContainer, gitLink, project.type, project.status);
+
+  section.getCompletedSection().appendChild(div);
+
+}
+
+function addContent(){
+
+}
+
+function constructCardStructure(div, title, image, description, gitContainer, gitLink, type, progression){
+  div.classList.add("project-cards");
+  div.classList.add(progression + "-" + type);
+
+  title.classList.add("project-card-titles");
+
+  image.classList.add("project-images");
+
+  description.classList.add("project-descriptions");
+
+  gitContainer.classList.add("github-links");
+  gitLink.classList.add("true-links");
+
+  div.appendChild(title);
+  div.appendChild(image);
+  div.appendChild(description);
+  div.appendChild(gitContainer);
+  gitContainer.appendChild(gitLink);
+  gitLink.innerHTML = title.innerHTML;
+}
+
+
+
+
 
 // Step 1: Define a function called `dragElement` that makes an HTML element draggable.
 function dragElement(element) {
