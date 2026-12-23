@@ -615,5 +615,5 @@ input[type="radio"]{
 .midnight {
   color: black !important;
   background-color: black !important;
-  border: 1px gray solid;
+  border: 1px gray solid !important;
 }

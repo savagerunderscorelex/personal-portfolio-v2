@@ -85,6 +85,8 @@ class Project {
 
 }
 
+// General/Other
+const background = document.getElementById("background-image");
 
 // Currently selected theme
 var themeNumber = 1; // Default
@@ -114,19 +116,42 @@ const gamesSection = new ProjectSection("games");
 // Projects 
 
 // Hardware
-let project1 = new Project(
+let blinker1 = new Project(
   "https://github.com/savagerunderscorelex/blink-blink-blink/raw/main/built_pcb.jpeg",
   "hardware",
-  "Blink-Blink-Blink",
+  "Heart LED Chaser",
   "https://github.com/savagerunderscorelex/blink-blink-blink",
   "",
   "complete",
   "This was the first hardware project I completed through Hack Club. It is a LED chaser with a custom PCB. I've completed both the PCB design and the soldering!"
 )
 
-const projects = [project1];
+// Software 
+let portfolio1 = new Project(
+  "https://github.com/savagerunderscorelex/personal-portfolio/raw/main/demo-image.png",
+  "software",
+  "Personal Portfolio (v.1)",
+  "https://github.com/savagerunderscorelex/personal-portfolio",
+  "https://savagerunderscorelex.github.io/personal-portfolio/",
+  "complete",
+  "This was the first personal portfolio website I've published! This is the precursor to this website!"
+)
 
-createProjectCard(project1, hardwareSection);
+const projects = [
+  blinker1, 
+  portfolio1
+];
+
+projects.forEach((project) => {
+  if (project.type == "hardware"){
+    createProjectCard(project, hardwareSection, false);
+  } else if (project.type == "software") {
+    createProjectCard(project, softwareSection, true);
+  } else {
+    createProjectCard(project, gamesSection, true);
+  }
+})
+
 
 // Array for Project Sections
 const projectSections = [hardwareSection, softwareSection, gamesSection];
@@ -318,16 +343,17 @@ function reopenWindow(element){
 
 function changeTheme(button){
   if (button.id == "default-theme"){
+    background.src = "backgrounds/background.jpg";
     document.getElementById("taskbar").classList.remove("midnight");
-    console.log("removed");
   } else {
+    background.src = "backgrounds/theme1.jpg";
     document.getElementById("taskbar").classList.add("midnight");
-    console.log('added');
+    
   }
   
 }
 
-function createProjectCard(project, section){
+function createProjectCard(project, section, hasDemo){
   var div = document.createElement("div");
   var title = document.createElement("p");
   var image = document.createElement("img");
@@ -335,21 +361,33 @@ function createProjectCard(project, section){
   var gitContainer = document.createElement("p");
   var gitLink = document.createElement("a");
 
+
   title.innerHTML = project.projectTitle;
   image.src = project.projectImage;
   description.innerHTML = project.description;
   gitLink.href = project.githubRepo;
-  gitContainer.innerHTML = "Project Repo: ";
-  
-  constructCardStructure(div, title, image, description, gitContainer, gitLink, project.type, project.status);
+  gitContainer.innerHTML = "Github Repo: ";
+
+  if (hasDemo == true){
+    var demoContainer = document.createElement("p");
+    var demoLink = document.createElement("a");
+
+    demoLink.href = project.demoLink;
+    if (project.type == "games"){
+      demoContainer.innerHTML = "To Play: ";
+    } else if (project.type == "software"){
+      demoContainer.innerHTML = "Demo Link: ";
+    }
+    constructCardStructureDemo(div, title, image, description, gitContainer, gitLink, project.type, project.status, demoLink, demoContainer);
+
+  } else {
+      constructCardStructure(div, title, image, description, gitContainer, gitLink, project.type, project.status);
+  }
 
   section.getCompletedSection().appendChild(div);
 
 }
 
-function addContent(){
-
-}
 
 function constructCardStructure(div, title, image, description, gitContainer, gitLink, type, progression){
   div.classList.add("project-cards");
@@ -372,9 +410,40 @@ function constructCardStructure(div, title, image, description, gitContainer, gi
   gitLink.innerHTML = title.innerHTML;
 }
 
+function constructCardStructureDemo(div, title, image, description, gitContainer, gitLink, type, progression, demoLink, demoContainer){
+  div.classList.add("project-cards");
+  div.classList.add(progression + "-" + type);
 
+  title.classList.add("project-card-titles");
 
+  image.classList.add("project-images");
 
+  description.classList.add("project-descriptions");
+
+  gitContainer.classList.add("github-links");
+  gitLink.classList.add("true-links");
+
+  demoContainer.classList.add("demo-links");
+  demoLink.classList.add("true-links");
+  
+
+  div.appendChild(title);
+  div.appendChild(image);
+  div.appendChild(description);
+  div.appendChild(gitContainer);
+  gitContainer.appendChild(gitLink);
+  gitLink.innerHTML = title.innerHTML;
+  div.appendChild(demoContainer);
+  demoContainer.appendChild(demoLink);
+
+  if (type == "games"){
+    demoLink.innerHTML = "Play Here!";
+  } else if (type == "software"){
+    demoLink.innerHTML = "Check it out!";
+  }
+  
+  
+}
 
 // Step 1: Define a function called `dragElement` that makes an HTML element draggable.
 function dragElement(element) {
