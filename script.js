@@ -106,8 +106,6 @@ const settingsWindow = new Window("settings");
 // Array for All Windows
 const windows = [welcomeWindow, projectsWindow, settingsWindow, interestsWindow, socialsWindow];
 
-
-
 // Project Window Sections
 const hardwareSection = new ProjectSection("hardware");
 const softwareSection = new ProjectSection("software");
@@ -126,6 +124,26 @@ let blinker1 = new Project(
   "This was the first hardware project I completed through Hack Club. It is a LED chaser with a custom PCB. I've completed both the PCB design and the soldering!"
 )
 
+let macropad1 = new Project(
+  "https://github.com/savagerunderscorelex/loveBoard/raw/main/images/full-assembly.png",
+  "hardware",
+  "LoveBoard",
+  "https://github.com/savagerunderscorelex/loveBoard",
+  "",
+  "inprogress",
+  "The LoveBoard is a 4-key macro pad with an OLED display. I plan to have the keys set to do 4 shortcuts: copy, paste, select all, and delete."
+);
+
+let pcbBusinessCard1 = new Project (
+  "https://github.com/savagerunderscorelex/pcb-business-card/raw/main/images/pcb-final-front-journal-4.png",
+  "hardware",
+  "PCB Business Card",
+  "https://github.com/savagerunderscorelex/pcb-business-card",
+  "",
+  "inprogress",
+  "This is a PCB business card with an NFC Reader tag embedded. I plan to program it to lead to <strong>this</strong> personal website (once it's completed, of course)!"
+);
+
 // Software 
 let portfolio1 = new Project(
   "https://github.com/savagerunderscorelex/personal-portfolio/raw/main/demo-image.png",
@@ -139,14 +157,18 @@ let portfolio1 = new Project(
 
 const projects = [
   blinker1, 
-  portfolio1
+  portfolio1,
+  macropad1,
+  pcbBusinessCard1
 ];
 
 projects.forEach((project) => {
   if (project.type == "hardware"){
     createProjectCard(project, hardwareSection, false);
+    console.log("create hardware");
   } else if (project.type == "software") {
     createProjectCard(project, softwareSection, true);
+    console.log("create software");
   } else {
     createProjectCard(project, gamesSection, true);
   }
@@ -368,7 +390,7 @@ function createProjectCard(project, section, hasDemo){
   gitLink.href = project.githubRepo;
   gitContainer.innerHTML = "Github Repo: ";
 
-  if (hasDemo == true){
+  if (hasDemo){
     var demoContainer = document.createElement("p");
     var demoLink = document.createElement("a");
 
@@ -384,8 +406,14 @@ function createProjectCard(project, section, hasDemo){
       constructCardStructure(div, title, image, description, gitContainer, gitLink, project.type, project.status);
   }
 
-  section.getCompletedSection().appendChild(div);
-
+  if (project.progressionStatus == "complete"){
+    section.getCompletedSection().appendChild(div); 
+  } else if (project.progressionStatus == "inprogress"){
+    section.getInProgressSection().appendChild(div);
+  } else {
+    section.getIncompletedSection().appendChild(div);
+  }
+  
 }
 
 
