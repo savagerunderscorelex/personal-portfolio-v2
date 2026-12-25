@@ -237,7 +237,6 @@ let creepychats = new Project(
 );
 
 // Projects Array
-
 const projects = [
   blinker1, 
   portfolio1,
@@ -253,6 +252,7 @@ const projects = [
   creepychats
 ];
 
+// Code for Functions applied for every project information object
 projects.forEach((project) => {
   if (project.type == "hardware"){
     createProjectCard(project, hardwareSection, false);
@@ -320,6 +320,7 @@ projectSections.forEach((section) => {
   });
 });
 
+// Code for Functions applied for each theme
 themes.forEach((theme) => {
   theme.addEventListener("click", () => {
     changeTheme(theme);
@@ -430,11 +431,13 @@ function closeWindow(element){
 function openWindow(element) {
   zIndex += 1;
   order += 1;
+  // changes style of screen & taskbar button
   element.getScreen().style.display = "flex";
   element.getScreen().style.flexDirection = "column";
   element.getScreen().style.zIndex = zIndex;
   element.getTaskbarButton().style.order = order;
   taskbar.style.zIndex = zIndex;
+
   element.isMinimized = false;
   if(element.isMinimized == false){
     var taskbarIcon = element.getTaskbarButton();
@@ -443,6 +446,7 @@ function openWindow(element) {
   }
 }
 
+// Function to reopen windows from the taskbar
 function reopenWindow(element){
   element.isMinimized = !element.isMinimized;
   if (element.isMinimized == false){
@@ -454,19 +458,23 @@ function reopenWindow(element){
   }
 }
 
+// Function to change theme of website
 function changeTheme(button){
-  if (button.id == "default-theme"){
-    background.src = "backgrounds/background.jpg";
-    document.getElementById("taskbar").classList.remove("midnight");
-  } else {
-    background.src = "backgrounds/theme1.jpg";
-    document.getElementById("taskbar").classList.add("midnight");
-    
+  // Changes website theme based on settings button
+  switch(button.id){
+    case "default-theme":
+      background.src = "backgrounds/background.jpg";
+      document.getElementById("taskbar").classList.remove("midnight");
+      break;
+    case "theme-1":
+      background.src = "backgrounds/theme1.jpg";
+      document.getElementById("taskbar").classList.add("midnight");
   }
-  
 }
 
+// Function to create the elements for project cards
 function createProjectCard(project, section, hasDemo){
+  // Creates elements for cards
   var div = document.createElement("div");
   var title = document.createElement("p");
   var image = document.createElement("img");
@@ -474,41 +482,54 @@ function createProjectCard(project, section, hasDemo){
   var gitContainer = document.createElement("p");
   var gitLink = document.createElement("a");
 
-
+  // Adds the text & link settings for elements
   title.innerHTML = project.projectTitle;
   image.src = project.projectImage;
   description.innerHTML = project.description;
   gitLink.href = project.githubRepo;
+  gitLink.target = "_blank";
   gitContainer.innerHTML = "Github Repo: ";
 
+  // For project cards that include demos
   if (hasDemo){
+    // Creating demo link elements
     var demoContainer = document.createElement("p");
     var demoLink = document.createElement("a");
 
+    // Adjusting anchor element values
     demoLink.href = project.demoLink;
+    demoLink.target = "_blank";
+
+    // Adjusting the demo container HTML content based on type of project
     if (project.type == "games"){
       demoContainer.innerHTML = "To Play: ";
     } else if (project.type == "software"){
       demoContainer.innerHTML = "Demo Link: ";
     }
+    // Creating a card with a demo
     constructCardStructureDemo(div, title, image, description, gitContainer, gitLink, project.type, project.status, demoLink, demoContainer);
 
   } else {
+      // Creating a card (no demo)
       constructCardStructure(div, title, image, description, gitContainer, gitLink, project.type, project.status);
   }
 
-  if (project.progressionStatus == "complete"){
-    section.getCompletedSection().appendChild(div); 
-  } else if (project.progressionStatus == "inprogress"){
-    section.getInProgressSection().appendChild(div);
-  } else {
-    section.getIncompletedSection().appendChild(div);
+  // Determining what section to place project card based on progression status
+  switch (project.progressionStatus){
+    case "complete":
+      section.getCompletedSection().appendChild(div);
+      break;
+    case "inprogress":
+      section.getInProgressSection().appendChild(div);
+      break;
+    case "incomplete":
+      section.getIncompletedSection().appendChild(div);
   }
-  
 }
 
-
+// Creates the project card structure & adds classes for cards
 function constructCardStructure(div, title, image, description, gitContainer, gitLink, type, progression){
+  // CSS classes
   div.classList.add("project-cards");
   div.classList.add(progression + "-" + type);
 
@@ -521,6 +542,7 @@ function constructCardStructure(div, title, image, description, gitContainer, gi
   gitContainer.classList.add("github-links");
   gitLink.classList.add("true-links");
 
+  // Appends card elements to div container representing a project card
   div.appendChild(title);
   div.appendChild(image);
   div.appendChild(description);
@@ -529,7 +551,9 @@ function constructCardStructure(div, title, image, description, gitContainer, gi
   gitLink.innerHTML = title.innerHTML;
 }
 
+// Creates the project card structure & adds classes for cards with demo links
 function constructCardStructureDemo(div, title, image, description, gitContainer, gitLink, type, progression, demoLink, demoContainer){
+  // CSS classes
   div.classList.add("project-cards");
   div.classList.add(progression + "-" + type);
 
@@ -545,7 +569,7 @@ function constructCardStructureDemo(div, title, image, description, gitContainer
   demoContainer.classList.add("demo-links");
   demoLink.classList.add("true-links");
   
-
+  // Appends card elements to div container representing a project card
   div.appendChild(title);
   div.appendChild(image);
   div.appendChild(description);
@@ -555,12 +579,12 @@ function constructCardStructureDemo(div, title, image, description, gitContainer
   div.appendChild(demoContainer);
   demoContainer.appendChild(demoLink);
 
+  // Changes the demo link's text based on the type of the project
   if (type == "games"){
     demoLink.innerHTML = "Play Here!";
   } else if (type == "software"){
     demoLink.innerHTML = "Check it out!";
   }
-  
   
 }
 
