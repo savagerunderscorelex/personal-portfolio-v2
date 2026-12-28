@@ -6,31 +6,94 @@
 /* Root Variables for different themes.*/
 :root{
   /* General Color Variables */
-  --general-accent-color: #f5d3dd;
-  --body-font-family: "Chillin on a Sunday";
-  --desktop-background-color: #f1a7bd;
-  --scrollbar-color: #831539;
   --text-color: #da1c5c;
+  --background-color: #f5d3dd;
+  --dark-border-color: #a81848;
+  --accent-color-1: #f1a7bd;
+  --accent-color-2: #da1c5c;
+  --accent-color-3: #cf3e73;
+  --body-font-family: "Chillin on a Sunday";
+  --scrollbar-color: #831539;
   --svg-color: invert(14%) sepia(91%) saturate(3124%) hue-rotate(326deg) brightness(88%) contrast(93%);
-  /* Window Color Variables */
-  --header-color: #da1c5c;  
-  --header-font-family: "Poppin";
-  --window-border-color: #a81848;
-  --window-background-color: #f5d3dd;
-  --header-button-background-color: #f5d3dd;
-  --header-button-border-color: #a81848;
-  --header-button-icon-color: #a81848;
-  /* Project Window Themes */
-  --button-color: #cf3e73;
-  --project-card-color: rgb(255, 194, 211);
-  --project-tab-color: #f1a7bd;
-  --currently-selected-text-color: #da1c5c;
-  --project-card-border: #a81848;
-  --shadow-color: #a81848;
-  /* Taskbar Color Variables */
-  --taskbar-color: #cf3e73;
-  --taskbar-border: #852146;
   --taskbar-hover-background: rgba(255, 255, 255, 0.15);
+}
+
+.theme-1{
+  /* General Color Variables */
+  --text-color: #ffffff;
+  --background-color: #898989;
+  --dark-border-color: #000000;
+  --accent-color-1: #c1c1c1;
+  --accent-color-2: #292929;
+  --accent-color-3: #484848;
+  --body-font-family: "Chillin on a Sunday";
+  --scrollbar-color: #070707;
+  --svg-color: invert(0%) sepia(0%) saturate(0%) hue-rotate(351deg) brightness(100%) contrast(105%);
+  --taskbar-hover-background: rgba(255, 255, 255, 0.15);
+}
+
+/* Loading Screen */
+
+.loading-dots {
+  width: 50px;
+  height: 50px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  margin: 0 5px;
+  animation: blink 1.4s infinite both;
+  position: relative;
+}
+.dot:nth-child(1) {
+  animation-delay: -0.5s;
+}
+.dot:nth-child(2) {
+  animation-delay: -0.25s;
+}
+@keyframes blink {
+  0%, 80%, 100% {
+    top: -10px;
+  }
+  40% {
+    top: 0px;
+  }
+}
+
+#loading {
+  z-index: 100;
+  width: 100%;
+  height: 100vh;
+  position: fixed;
+  background-color: var(--background-color);
+  animation: disappear 1s ease-in-out both;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  animation-delay: 3s;
+}
+
+#booting {
+  font-size: 3em;
+  margin-bottom: 25px;
+  color: var(--text-color);
+  -webkit-text-stroke:2px var(--dark-border-color);
+  width: 100%;
+  text-align: center;
+}
+
+
+@keyframes disappear {
+  from{
+    opacity: 1;
+  }
+  to{
+    opacity: 0;
+    display: none;
+  }
+
 }
 
 /* General / Body / HTML */
@@ -43,7 +106,7 @@ body {
   width: 100vw;
   overflow: hidden;
   position: fixed;
-  background-color: var(--desktop-background-color);
+  background-color: var(--background-color);
   display: flex;
   justify-content: center;
 }
@@ -115,7 +178,7 @@ p, footer, a, button, div {
   flex-direction: row;
   cursor: move;
   width: 100%;
-  background-image: linear-gradient(var(--window-border-color), var(--header-color));
+  background-color: var(--dark-border-color);
   height: 35px;
   align-items: center;
   justify-content: space-between;
@@ -138,14 +201,14 @@ p, footer, a, button, div {
   margin-right: 5px;
 }
 .windows {
-  border: 3px solid var(--window-border-color);
+  border: 3px solid var(--dark-border-color);
   border-radius: 3px;
   position: absolute;
-  z-index: 0;
-  background-color: var(--window-background-color);
+  z-index: 50;
+  background-color: var(--background-color);
   resize: both;
   overflow: hidden;
-  scrollbar-color: var(--scrollbar-color) var(--general-accent-color);
+  scrollbar-color: var(--scrollbar-color) var(--background-color);
   color: var(--text-color);
 }
 
@@ -159,9 +222,9 @@ p, footer, a, button, div {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--header-button-background-color);
-  border: 2px solid var(--header-button-border-color);
-  color: var(--header-button-icon-color);
+  background-color: var(--background-color);
+  border: 2px solid var(--dark-border-color);
+  color: var(--dark-border-color);
 }
 
 .originally-closed {
@@ -222,8 +285,8 @@ p, footer, a, button, div {
 }
 
 .currently-selected {
-  color: var(--currently-selected-text-color);
-  background-color: var(--project-tab-color);
+  color: var(--accent-color-2);
+  background-color: var(--accent-color-1);
 }
 
 .project-tabs {
@@ -248,7 +311,7 @@ p, footer, a, button, div {
 }
 
 .software-sections, .hardware-sections, .games-sections {
-  background-color: var(--project-tab-color);
+  background-color: var(--accent-color-1);
   height: 100%;
   width: 100%;
   display: flex;
@@ -264,15 +327,15 @@ p, footer, a, button, div {
 .project-cards {
   width: 300px;
   height: 85%;
-  border: 3px solid var(--project-card-border);
+  border: 3px solid var(--dark-border-color);
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 2%;
   margin: 0 2vw 0 2vw; 
   border-radius: 5%;
-  background-color: var(--project-card-color);
-  box-shadow: 0 10px 0 var(--shadow-color) ;
+  background-color: var(--background-color);
+  box-shadow: 0 10px 0 var(--dark-border-color) ;
 }
 
 .project-images {
@@ -297,11 +360,6 @@ p, footer, a, button, div {
   }
 }
 
-.project-card-titles {
-  margin-bottom: 0.5vh;
-  margin-top: 0.25vh;
-  font-size: 1.7rem;
-}
 
 .project-descriptions{
   width: inherit;
@@ -309,7 +367,7 @@ p, footer, a, button, div {
 }
 
 .github-links, .demo-links {
-  background-color: var(--button-color);
+  background-color: var(--accent-color-3);
   width: 100%;
   text-align: center;
   margin-bottom: 3px;
@@ -317,7 +375,7 @@ p, footer, a, button, div {
   border-radius: 10px;
   height: fit-content;
   padding: 2px;
-  border: 3px solid #831539;
+  border: 3px solid var(--dark-border-color);
   transition: transform 0.5s ease;
   
 }
@@ -327,7 +385,7 @@ p, footer, a, button, div {
 }
 
 .true-links {
-  color: pink;
+  color: var(--accent-color-1);
 }
 
 .nothing-here-text {
@@ -360,7 +418,7 @@ p, footer, a, button, div {
   flex-direction: row;
   justify-content: space-between;
   width: 100%;
-  border: 1px solid var(--project-card-border);
+  border: 1px solid var(--dark-border-color);
   padding: 2vh;
   transition: background-color 0.2s ease;
 }
@@ -369,7 +427,7 @@ p, footer, a, button, div {
   color: inherit;
 }
 .socials-links:hover {
-  background-color: var(--button-color);
+  background-color: var(--accent-color-3);
   color: white;
 }
 .socials-icons {
@@ -408,7 +466,7 @@ p, footer, a, button, div {
   display: flex;
   flex-direction: column;
   width: 100%;
-  border: 1px solid var(--taskbar-border);
+  border: 1px solid var(--dark-border-color);
 }
 
 #hobbies-section {
@@ -426,7 +484,7 @@ p, footer, a, button, div {
 }
 
 .hobbies:hover, .interests:hover {
-  background-color: var(--button-color);
+  background-color: var(--accent-color-3);
   color: white;
 }
 
@@ -470,18 +528,22 @@ input[type="radio"]{
   accent-color: var(--text-color);
 }
 
+.theme1-icons {
+  filter: invert(0%) sepia(0%) saturate(0%) hue-rotate(351deg) brightness(100%) contrast(105%);
+}
+
 /* Taskbar Styling */
 #taskbar {
   width: 100vw;
   height: 6vh;
-  background-color: var(--taskbar-color);
+  background-color: var(--accent-color-3);
   position: fixed;
   left: 0;
   bottom: 0;
   width: 100%;
   display: flex;
   flex-direction: row;
-  border: 2px solid var(--taskbar-border);
+  border: 2px solid var(--dark-border-color);
 }
 
 #time-and-date{
@@ -517,7 +579,7 @@ input[type="radio"]{
   width: 6vh;
   height: 100%;
   background-color: transparent;
-  border: 0 solid var(--taskbar-border);
+  border: 0 solid var(--dark-border-color);
   padding: 0;
   margin: 0 0 0 0.2vw;  
   border-radius: 5px;
@@ -581,11 +643,11 @@ input[type="radio"]{
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: var(--desktop-background-color);
+    background-color: var(--background-color);
   }
   
   .app-names {
-    -webkit-text-stroke: 0.5px var(--taskbar-border);
+    -webkit-text-stroke: 0.5px var(--dark-border-color);
     font-weight: bold;
     font-size: 1.5rem;
     

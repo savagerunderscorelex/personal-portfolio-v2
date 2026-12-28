@@ -66,6 +66,17 @@ class ProjectSection{
 
 // General/Other
 const background = document.getElementById("background-image");
+const booting = document.getElementById("booting");
+
+let dots = 0;
+setInterval(function(){
+  booting.innerText = "Booting up system" + ".".repeat(dots);
+  dots += 1;
+
+  if (dots > 3){
+    dots = 0;
+  }
+}, 500);
 
 // Currently selected theme
 var themeNumber = 1; // Default
@@ -103,8 +114,7 @@ projects.forEach((project) => {
   } else {
     createProjectCard(project, gamesSection, true);
   }
-})
-
+});
 
 // Array for Project Sections
 const projectSections = [hardwareSection, softwareSection, gamesSection];
@@ -304,11 +314,20 @@ function changeTheme(button){
   switch(button.id){
     case "default-theme":
       background.src = "backgrounds/background.jpg";
+      document.getElementById("desktop-layout").classList.remove("theme-1");
       document.getElementById("taskbar").classList.remove("midnight");
+      document.querySelectorAll(".app-icons").forEach((icon) => {
+        icon.classList.remove("theme-1-icons");
+      });
+  
       break;
     case "theme-1":
       background.src = "backgrounds/theme1.jpg";
+      document.getElementById("desktop-layout").classList.add("theme-1");
       document.getElementById("taskbar").classList.add("midnight");
+      document.querySelectorAll(".app-icons").forEach((icon) => {
+        icon.classList.add("theme1-icons");
+      });
   }
 }
 
