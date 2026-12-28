@@ -26,9 +26,7 @@ Similarly (again, with the CSS), I had an issue with changing the styles of elem
 
 ## Assets, Code, Resources
 
-With most of my projects, I like to have an area in the repo to show where I sourced the code or materials for my projects, both for future reference and to credit the assets I used.
-
-blank: []()
+With most of my projects, I like to have an area in the repo to show where I sourced the code, learned methods tricks that led to code I personally wrote, or materials for my projects, both for future reference and to credit the assets I used.
 
 ### CSS
 
@@ -48,6 +46,8 @@ blank: []()
 - text strokes: [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/-webkit-text-stroke)
 - custom radio buttons: [CSS-Tricks](https://css-tricks.com/zero-trickery-custom-radios-and-checkboxes/)
 - css calc function: [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/calc)
+- themes [FreeCodeCamp](https://www.freecodecamp.org/news/how-to-easily-create-themes-with-css-variables-2d0f4cfa5b9a/)
+- loading animation [C# Corner](AY6E961IU5la9qVvp2w8JlyFfcPQANw5Tv1cXc3l_L8wIacySVyqJdcu)
 
 ### JavaScript
 
